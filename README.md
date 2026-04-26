@@ -1,8 +1,28 @@
 # ADW — Agent-Driven Workflow
 
-Automates the full dev loop for any repo using Claude Code CLI.
+## What this is
 
-You write a plan. ADW implements it, verifies it, tests it, and opens a PR — automatically. If anything breaks, it diagnoses and fixes it, then retries.
+Software development has a lot of repetitive, mechanical work: implement a feature, run the build, fix the errors, start the app, check the UI, verify it meets the spec, open a PR. Developers do this loop manually, dozens of times a week. It's slow, it's tedious, and mistakes slip through.
+
+ADW automates this entire loop using Claude Code CLI as the reasoning engine.
+
+You write a plan describing what needs to be built. ADW takes it from there — it implements the code, runs your build and test commands, starts the app, validates the UI against specs, checks acceptance criteria, and opens a PR. At every step, if something breaks, ADW doesn't stop — it uses Claude to diagnose the failure, trace it to the root cause in your source code, patch it, and retry. This feedback loop runs automatically until the task is done or it genuinely cannot proceed.
+
+Over time, ADW gets better at working with your codebase. After each completed task, it updates `expertise/repo-expertise.yaml` — a living knowledge file that captures your project's layer structure, common pitfalls, and known failure patterns. The next run reads this file and makes fewer mistakes.
+
+**What it does:**
+- Implements code from a plan file using Claude Code
+- Runs your build, generate, and typecheck commands automatically
+- Starts your app and health-checks it
+- Takes screenshots and validates UI against wireframes
+- Checks that acceptance criteria in your spec are met
+- Self-heals: diagnoses failures, patches source, retries — up to N times
+- Opens a pull request when everything passes
+- Learns from each run to improve the next one
+
+**What it requires:** Claude Code CLI (installed and authenticated) + Python 3.11+ + git + gh CLI.
+
+**What it doesn't require:** any changes to your existing codebase. Drop it in, fill in `.adw.yml` with your build commands, and it works.
 
 ---
 
