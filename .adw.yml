@@ -1,0 +1,42 @@
+# .adw.yml — ADW (Agent-Driven Workflow) configuration
+# Drop this file in the root of any repo to configure ADW for that project.
+
+name: my-project
+description: "Short description of what this project does"
+
+# ─── Slash commands ───────────────────────────────────────────────────────────
+# Model preferences per phase. "base" = fast iteration, "heavy" = deep reasoning.
+# sonnet for most phases, opus for implement-verify and trace-fix.
+commands:
+  implement:        { base: sonnet, heavy: opus }
+  implement-verify: { base: opus,   heavy: opus }
+  verify:           { base: sonnet, heavy: sonnet }
+  trace-fix:        { base: opus,   heavy: opus }
+  run-app:          { base: sonnet, heavy: sonnet }
+  ui-validate:      { base: sonnet, heavy: opus }
+  acceptance-check: { base: sonnet, heavy: opus }
+  walkthrough:      { base: sonnet, heavy: opus }
+
+# ─── Task/delta discovery ─────────────────────────────────────────────────────
+# Where to find task specs (the input to the implement phase).
+tasks:
+  folder: tasks          # directory containing task subfolders (e.g. tasks/, tickets/, deltas/)
+  plan_file: plan.md     # filename of the implementation blueprint inside each task folder
+  spec_file: spec.md     # filename of the acceptance spec inside each task folder
+
+# ─── Verification pipeline ───────────────────────────────────────────────────
+# Shell commands run by adw_verify.py (Phase 2). Leave empty to skip a step.
+verify:
+  build: ""                  # optional: pre-build step  e.g. "cd compiler && uv build"
+  generate: ""               # optional: code-gen step   e.g. "just generate"
+  check: "just typecheck"    # required: lint/type check
+
+# ─── App startup ─────────────────────────────────────────────────────────────
+# Commands and paths for starting the app (Phase 3).
+# Use {port} placeholder — ADW substitutes the allocated port number.
+app:
+  backend_cmd: ""            # e.g. "uvicorn main:app --port {port} --no-access-log"
+  backend_cwd: ""            # path relative to repo root  e.g. "src/backend"
+  backend_health: "/health"  # health check endpoint
+  frontend_cmd: ""           # e.g. "npx vite --port {port}"
+  frontend_cwd: ""           # path relative to repo root  e.g. "src/frontend"

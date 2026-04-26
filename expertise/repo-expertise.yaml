@@ -1,0 +1,73 @@
+# repo-expertise.yaml — Project Mental Model
+# Loaded by /adw:implement and /adw:trace-fix before each run.
+# Updated by /adw:self-improve after each completed task.
+# Pattern: ACT → LEARN → REUSE | Max: 500 lines
+# Last updated: (fill in date when first seeded for your project)
+
+overview:
+  description: "Describe what this project does in 1-2 sentences"
+  language: "Python / TypeScript / Go / etc."
+  framework: "FastAPI / Next.js / Django / etc."
+  key_output: "What does this project produce? (API, UI, compiled output, etc.)"
+
+# ─── Layer Stack ─────────────────────────────────────────────────────────────
+# List your project's architectural layers top-down.
+# trace-fix walks these to find root cause. Be specific about paths.
+# Data flows top-down. Trace failures bottom-up.
+layer_stack:
+  - layer: Schema
+    path: "src/schemas/"           # replace with actual path
+    role: "Data models and validation"
+  - layer: Core
+    path: "src/core/"              # replace with actual path
+    role: "Business logic"
+  - layer: API
+    path: "src/api/"               # replace with actual path
+    role: "HTTP routes and handlers"
+  - layer: Runtime
+    path: "src/runtime/"           # replace with actual path
+    role: "Process execution, side effects"
+
+# ─── Golden Rules ─────────────────────────────────────────────────────────────
+# Non-negotiable constraints for this codebase. Add project-specific rules.
+golden_rules:
+  - "NEVER edit generated/output files. Trace upstream to the source."
+  - "Every new pattern needs schema + core logic + API wiring"
+  - "Run the full verify stack after every step — never proceed with broken build"
+
+# ─── Common Pitfalls ─────────────────────────────────────────────────────────
+# Recurring mistakes that cause trace-fix cycles. Add as you discover them.
+# Format: id (PIT-NNN), title, wrong/correct or detail.
+common_pitfalls: []
+  # Example:
+  # - id: PIT-001
+  #   title: "Missing null check"
+  #   detail: "Always check for None before accessing .field on optional values"
+  #
+  # - id: PIT-002
+  #   title: "Import path mismatch"
+  #   wrong: "from src.module import X"
+  #   correct: "from module import X (project uses relative imports)"
+
+# ─── Known Failure Patterns ──────────────────────────────────────────────────
+# Documented failures from past task runs. trace-fix checks these first.
+# Add after each delta run where trace-fix was needed.
+known_failure_patterns: []
+  # Example:
+  # - task_id: TASK-001
+  #   layer: schema
+  #   pattern: "New field added to schema but resolver doesn't map it → KeyError"
+  #   fix: "Always add field to both schema AND resolver when extending a model"
+
+# ─── Build Commands ──────────────────────────────────────────────────────────
+# Reference: the commands configured in .adw.yml verify section
+build_commands:
+  build:    "(see .adw.yml verify.build)"
+  generate: "(see .adw.yml verify.generate)"
+  check:    "(see .adw.yml verify.check)"
+
+# ─── Self-Improve Metadata ───────────────────────────────────────────────────
+self_improve:
+  total_improvements: 0
+  last_improved_at: null
+  last_task: null
